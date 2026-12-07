@@ -292,13 +292,6 @@ def _confidence_from_signals(candidates: List[Dict], reranked: List[Dict], groun
 
 @app.get("/", response_class=HTMLResponse)
 async def serve_landing():
-    p = Path("frontend/index.html")
-    if p.exists():
-        return FileResponse(str(p))
-    return HTMLResponse("<h1>EDI2 Backend Running</h1>")
-
-@app.get("/landing", response_class=HTMLResponse)
-async def serve_landing_page():
     p = Path("frontend/landing.html")
     if p.exists():
         return FileResponse(str(p))
